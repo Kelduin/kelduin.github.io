@@ -3,623 +3,942 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <meta name="description" content="Kacper Jaworowski - Game Developer Portfolio. Unity, Godot, and Unreal Engine expert.">
-    <meta property="og:title" content="Kacper Jaworowski — Game Architect">
-    <meta property="og:description" content="Building immersive digital worlds with Unity, Godot, and UE5.">
-    <meta property="og:image" content="assets/pictures/SLIMETASTIC1.jpg">
-    <title>Kacper Jaworowski — Game Architect</title>
-    <link rel="icon" type="image/png" href="assets/favicon.png"> <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
-    
+    <meta name="description" content="Kacper Jaworowski — Game Designer and QA Tester. Unity, Godot, Unreal Engine 5.">
+    <meta property="og:title" content="Kacper Jaworowski — Game Designer & QA Tester">
+    <meta property="og:description" content="Game Development graduate and weekend Computer Science M.Sc. student. Portfolio covering Unity, Godot, UE5, systems design, and QA testing.">
+    <meta property="og:image" content="assets/pictures/puzzlekeeper1.jpg">
+    <title>Kacper Jaworowski — Game Designer & QA Tester</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        /* --- VARIABLES --- */
         :root {
-            --bg: #050505;
-            --card-bg: #111;
-            --text-main: #fff;
-            --text-muted: #888;
-            --accent: #3b82f6;
-            --border: rgba(255, 255, 255, 0.08);
-            --radius: 20px;
+            --bg: #111215;
+            --surface: #181a1f;
+            --surface-hover: #1e2128;
+            --border: #272a32;
+            --border-strong: #3a3f4b;
+            --text: #eceef2;
+            --text-secondary: #a1a7b3;
+            --text-muted: #737986;
+            --accent: #e4e7ec;
+            --link: #7cb3ff;
+            --radius: 10px;
         }
 
-        /* --- RESET --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg);
-            color: var(--text-main);
-            font-family: 'Satoshi', sans-serif;
-            overflow-x: hidden;
-            padding-bottom: 120px;
-        }
-        
-        body.modal-open { overflow: hidden; /* Lock scroll when modal is open */ }
-
-        /* --- NOISE TEXTURE --- */
-        .noise {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; z-index: 9000; opacity: 0.04;
-            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* --- TYPOGRAPHY --- */
-        h1, h2, h3, h4 { font-family: 'Clash Display', sans-serif; font-weight: 600; }
-        a { text-decoration: none; color: inherit; transition: 0.3s; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        body.modal-open {
+            overflow: hidden;
+        }
 
-        /* --- HERO SECTION --- */
-        header {
-            min-height: 90vh;
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Top Navigation */
+        .topbar {
+            border-bottom: 1px solid var(--border);
+            background: rgba(17, 18, 21, 0.92);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .brand {
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        /* Intro Header */
+        .intro {
+            padding: 64px 0 48px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .intro-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .intro h1 {
+            font-size: clamp(1.9rem, 4vw, 2.6rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .intro p {
+            color: var(--text-secondary);
+            max-width: 680px;
+            font-size: 1rem;
+            margin-bottom: 28px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 7px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text);
+            cursor: pointer;
+            font-family: inherit;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn:hover {
+            background: var(--surface-hover);
+            border-color: #525866;
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: #111215;
+            border-color: var(--text);
+        }
+
+        .btn-primary:hover {
+            background: #d5d9e0;
+            border-color: #d5d9e0;
+        }
+
+        /* Sections */
+        section {
+            padding: 52px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-heading {
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin-bottom: 28px;
+            color: var(--text);
+        }
+
+        /* Project List */
+        .project-list {
             display: flex;
             flex-direction: column;
+            gap: 24px;
+        }
+
+        .project-card {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            align-items: start;
+        }
+
+        .project-media-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #0a0b0d;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .project-media-wrap img,
+        .project-media-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .media-badge {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            background: rgba(17, 18, 21, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 4px 8px;
+            border-radius: 5px;
+            pointer-events: none;
+        }
+
+        .project-body {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+        }
+
+        .project-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .project-summary {
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+        }
+
+        .project-bullets {
+            padding-left: 18px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .project-bullets li::marker {
+            color: var(--text-muted);
+        }
+
+        .project-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 4px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            background: #121419;
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .text-link {
+            color: var(--link);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font: inherit;
+            padding: 0;
+        }
+
+        .text-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Skills & Background Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .info-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .info-box h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .info-box p,
+        .info-box li {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .info-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0 64px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-contact h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .footer-contact p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 18px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        .copyright {
+            margin-top: 32px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Clean Media Lightbox Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 9, 11, 0.88);
+            z-index: 1000;
+            display: none;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center;
+            padding: 24px;
         }
 
-        .status-pill {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 8px 16px; border: 1px solid rgba(0, 255, 136, 0.2);
-            background: rgba(0, 255, 136, 0.05); border-radius: 50px;
-            color: #00ff88; font-size: 0.85rem; margin-bottom: 30px;
-        }
-        .status-dot {
-            width: 8px; height: 8px; background: #00ff88; border-radius: 50%;
-            box-shadow: 0 0 10px #00ff88; animation: pulse 2s infinite;
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 7vw, 6rem); line-height: 1; margin-bottom: 30px;
-            background: linear-gradient(to right, #fff, #999);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-
-        .hero-bio {
-            font-size: 1.2rem; color: var(--text-muted); max-width: 600px;
-            line-height: 1.6; margin-bottom: 40px;
-        }
-
-        .hero-socials { display: flex; gap: 15px; flex-wrap: wrap; }
-        .btn-social {
-            padding: 12px 24px; border: 1px solid var(--border); border-radius: 50px;
-            background: rgba(255,255,255,0.05); color: #fff; font-weight: 500;
-            display: flex; align-items: center; gap: 8px; cursor: pointer;
-        }
-        .btn-social:hover { background: #fff; color: #000; border-color: #fff; }
-
-        /* --- MARQUEE --- */
-        .marquee {
-            overflow: hidden; padding: 60px 0;
-            background: var(--bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+        .modal-overlay.active {
             display: flex;
         }
-        .marquee-track {
-            display: flex; gap: 60px;
-            animation: scroll 30s linear infinite;
-            width: fit-content; 
-        }
-        .skill {
-            font-family: 'Clash Display', sans-serif; font-size: 2.5rem;
-            color: #333; white-space: nowrap; -webkit-text-stroke: 1px #444;
-            transition: 0.3s;
-        }
-        .skill:hover { color: #fff; -webkit-text-stroke: 1px #fff; }
-        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        /* --- BENTO GRID --- */
-        .section-title {
-            font-size: 2rem; margin: 80px 0 40px 0;
-            display: flex; align-items: center; gap: 15px;
-        }
-        .section-title::after { content: ''; height: 1px; flex: 1; background: var(--border); }
-
-        .bento-grid {
-            display: grid; grid-template-columns: repeat(12, 1fr);
-            gap: 24px; grid-auto-rows: minmax(320px, auto);
+        .modal-box {
+            width: 100%;
+            max-width: 960px;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            max-height: 90vh;
         }
 
-        .card {
-            background-color: var(--card-bg); border-radius: var(--radius);
-            border: 1px solid var(--border); overflow: hidden; position: relative;
-            display: flex; flex-direction: column; cursor: pointer;
-            transform-style: preserve-3d; transform: perspective(1000px);
-            transition: border-color 0.3s;
-        }
-        .card::before {
-            content: ""; position: absolute; height: 100%; width: 100%; top: 0; left: 0;
-            background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 40%);
-            z-index: 2; pointer-events: none; opacity: 0; transition: opacity 0.5s;
-        }
-        .card:hover::before { opacity: 1; }
-        .card:hover { border-color: rgba(255,255,255,0.3); }
-
-        .card-media { flex: 1; position: relative; overflow: hidden; background: #000; }
-        .card-media img, .card-media video {
-            width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: transform 0.6s, opacity 0.6s;
-        }
-        .card.playing .card-media video, .card:hover .card-media img { opacity: 1; transform: scale(1.03); }
-
-        .card-content {
-            padding: 24px; position: absolute; bottom: 0; width: 100%;
-            background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
-            z-index: 3; transform: translateZ(20px);
-        }
-        .card-title { font-size: 1.5rem; color: #fff; margin-bottom: 8px; }
-        .tags { display: flex; gap: 8px; flex-wrap: wrap; }
-        .tag {
-            font-size: 0.75rem; padding: 4px 10px; background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.1); border-radius: 50px; color: #ddd; backdrop-filter: blur(4px);
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
         }
 
-        .span-12 { grid-column: span 12; }
-        .span-8 { grid-column: span 8; }
-        .span-6 { grid-column: span 6; }
-        .span-4 { grid-column: span 4; }
-        .row-2 { grid-row: span 2; }
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
 
-        /* --- PROJECT MODAL OVERLAY --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px);
-            z-index: 9999; display: flex; justify-content: center; align-items: center;
-            opacity: 0; pointer-events: none; transition: 0.3s ease;
+        .modal-close {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
         }
-        .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
-        .modal-container {
-            width: 90%; max-width: 1100px; height: 85vh;
-            background: #111; border: 1px solid var(--border); border-radius: 24px;
-            display: grid; grid-template-columns: 1fr 1.5fr; /* Left Info, Right Media */
-            overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-            transform: scale(0.95) translateY(20px); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        .modal-close:hover {
+            color: var(--text);
+            border-color: var(--border-strong);
         }
-        .modal-overlay.active .modal-container { transform: scale(1) translateY(0); }
 
-        /* Left Side: Info */
-        .modal-info {
-            padding: 40px; overflow-y: auto; border-right: 1px solid var(--border);
-            display: flex; flex-direction: column;
+        .modal-stage {
+            background: #08090b;
+            height: 60vh;
+            min-height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
         }
-        .modal-role { font-size: 0.9rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
-        .modal-title { font-size: 2.5rem; margin-bottom: 20px; line-height: 1; }
-        .modal-desc { color: #aaa; line-height: 1.7; margin-bottom: 30px; font-size: 1rem; flex-grow: 1; }
-        .modal-btns { display: flex; gap: 15px; margin-top: auto; }
-        .modal-btn {
-            padding: 12px 24px; border-radius: 50px; text-align: center; font-weight: 600; font-size: 0.9rem; transition: 0.2s;
-        }
-        .btn-primary { background: #fff; color: #000; border: 1px solid #fff; }
-        .btn-primary:hover { background: #ccc; border-color: #ccc; }
-        .btn-secondary { background: transparent; color: #fff; border: 1px solid #333; }
-        .btn-secondary:hover { border-color: #fff; }
 
-        /* Right Side: Media */
-        .modal-media {
-            background: #000; position: relative; display: flex; flex-direction: column;
+        .modal-stage img,
+        .modal-stage video {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
         }
-        .media-display { flex: 1; position: relative; }
-        .media-display img, .media-display video {
-            width: 100%; height: 100%; object-fit: contain; position: absolute; top:0; left:0;
-            opacity: 0; transition: opacity 0.3s;
-        }
-        .media-display .active-media { opacity: 1; z-index: 2; }
 
-        /* Close Button */
-        .close-modal {
-            position: absolute; top: 20px; right: 20px; width: 40px; height: 40px;
-            background: rgba(0,0,0,0.5); border-radius: 50%; color: #fff; border: none;
-            font-size: 1.5rem; cursor: pointer; z-index: 10; display: flex; justify-content: center; align-items: center;
+        .modal-thumbs {
+            display: flex;
+            gap: 10px;
+            padding: 12px 20px;
+            background: #121418;
+            border-top: 1px solid var(--border);
+            overflow-x: auto;
         }
-        .close-modal:hover { background: #fff; color: #000; }
 
-        /* Thumbnails for gallery */
-        .modal-thumbnails {
-            height: 80px; background: #080808; border-top: 1px solid var(--border);
-            display: flex; gap: 10px; padding: 10px; overflow-x: auto;
+        .thumb-btn {
+            position: relative;
+            width: 104px;
+            height: 60px;
+            flex-shrink: 0;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #08090b;
+            cursor: pointer;
+            padding: 0;
+            opacity: 0.65;
         }
-        .thumb {
-            height: 100%; aspect-ratio: 16/9; border-radius: 8px; cursor: pointer;
-            opacity: 0.5; transition: 0.2s; border: 1px solid transparent; object-fit: cover;
-        }
-        .thumb:hover, .thumb.active { opacity: 1; border-color: #fff; }
 
-        /* --- FOOTER & DOCK --- */
-        .dock-container {
-            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
-            z-index: 1000; width: 90%; max-width: 400px;
+        .thumb-btn.active,
+        .thumb-btn:hover {
+            opacity: 1;
+            border-color: var(--text);
         }
-        .dock {
-            display: flex; justify-content: space-between; padding: 8px 12px;
-            background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(16px);
-            border: 1px solid rgba(255,255,255,0.15); border-radius: 50px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        }
-        .dock-btn {
-            padding: 10px 20px; border-radius: 50px; color: #aaa; border:none; background:none;
-            font-weight: 500; font-size: 0.9rem; transition: 0.2s; cursor: pointer;
-        }
-        .dock-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
-        .dock-btn.active { background: #fff; color: #000; }
 
-        footer {
-            margin-top: 100px; padding: 80px 20px 40px 20px;
-            border-top: 1px solid var(--border); text-align: center;
+        .thumb-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
-        .footer-cta {
-            font-size: clamp(2rem, 5vw, 4rem); font-family: 'Clash Display', sans-serif;
-            margin-bottom: 40px; color: #fff;
-        }
-        .email-copy {
-            display: inline-block; font-size: clamp(1.5rem, 4vw, 3rem);
-            font-family: 'Satoshi', sans-serif; color: #888;
-            cursor: pointer; transition: 0.3s; padding: 10px 20px;
-            border-radius: 12px;
-        }
-        .email-copy:hover { color: #fff; background: rgba(255,255,255,0.05); }
-        
-        .footer-socials { display: flex; justify-content: center; gap: 30px; margin-top: 40px; }
-        .footer-link { color: #666; font-size: 1.1rem; transition: 0.3s; }
-        .footer-link:hover { color: #fff; }
 
-        .toast {
-            position: fixed; top: 30px; left: 50%; transform: translateX(-50%) translateY(-100px);
-            background: #fff; color: #000; padding: 12px 30px; border-radius: 8px;
-            font-weight: 700; z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            display: flex; align-items: center; gap: 10px;
+        .thumb-label {
+            position: absolute;
+            bottom: 3px;
+            right: 4px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            padding: 1px 4px;
+            border-radius: 3px;
         }
-        .toast.show { transform: translateX(-50%) translateY(0); }
 
-        /* --- RESPONSIVE --- */
-        @media (max-width: 1024px) {
-            .span-8, .span-6, .span-4 { grid-column: span 6; }
-            .modal-container { grid-template-columns: 1fr; overflow-y: auto; height: 90vh; }
-            .modal-info { border-right: none; border-bottom: 1px solid var(--border); order: 2; }
-            .modal-media { height: 400px; order: 1; }
+        /* Responsive */
+        @media (max-width: 860px) {
+            .project-card {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
         }
-        @media (max-width: 768px) {
-            .bento-grid { display: flex; flex-direction: column; }
-            .hero-title { font-size: 3.5rem; }
-            .dock-btn { padding: 10px 15px; font-size: 0.8rem; }
-            .modal-media { height: 250px; }
+
+        @media (max-width: 560px) {
+            .intro {
+                padding: 40px 0 36px;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+            .modal-stage {
+                height: 45vh;
+            }
         }
-        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
     </style>
 </head>
 <body>
-    
-    <div class="noise"></div>
-    <div class="toast" id="toast"><span>✅</span> Email Copied!</div>
 
-    <div class="dock-container">
-        <nav class="dock">
-            <a href="#home" class="dock-btn active">Home</a>
-            <a href="#work" class="dock-btn">Work</a>
-            <a href="assets/files/Kacper_Jaworowski_Resume.pdf" class="dock-btn" download>Resume</a>
-            <button class="dock-btn" onclick="copyEmail()">Contact</button>
-        </nav>
-    </div>
-
-    <header class="container" id="home">
-        <div class="status-pill"><div class="status-dot"></div>Available for New Projects</div>
-        <h1 class="hero-title">Architecting Digital<br>Experiences.</h1>
-        <p class="hero-bio">
-            I'm Kacper Jaworowski. A Game Developer specializing in <strong>Unity, Godot, and C#</strong>. 
-            I bridge the gap between complex backend logic and satisfying player feedback.
-        </p>
-        <div class="hero-socials">
-            <a href="assets/files/Kacper_Jaworowski_Resume.pdf" class="btn-social" download>Download CV</a>
-            <a href="https://github.com/Kelduin" target="_blank" class="btn-social">GitHub</a>
-            <a href="https://www.linkedin.com/in/kacperjaworowski" target="_blank" class="btn-social">LinkedIn</a>
-            <button class="btn-social" onclick="copyEmail()">Copy Email</button>
-        </div>
-    </header>
-
-    <div class="marquee">
-        <div class="marquee-track">
-            <span class="skill">Unity 3D</span><span class="skill">Godot Engine</span>
-            <span class="skill">C# Programming</span><span class="skill">Unreal Engine 5</span>
-            <span class="skill">Gameplay Physics</span><span class="skill">AI Systems</span>
-            <span class="skill">Level Design</span>
-            <span class="skill">Unity 3D</span><span class="skill">Godot Engine</span>
-            <span class="skill">C# Programming</span><span class="skill">Unreal Engine 5</span>
-            <span class="skill">Gameplay Physics</span><span class="skill">AI Systems</span>
-            <span class="skill">Level Design</span>
-        </div>
-    </div>
-
-    <section class="container" id="work">
-        <h2 class="section-title">Selected Works</h2>
-        
-        <div class="bento-grid" id="cards-container">
-            
-            <div class="card span-8 row-2" onclick="openModal('slimetastic')">
-                <div class="card-media">
-                    <video loop muted playsinline poster="assets/pictures/SLIMETASTIC1.jpg">
-                        <source src="assets/videos/SLIMETASTICVIDEO.mp4" type="video/mp4">
-                    </video>
-                </div>
-                <div class="card-content">
-                    <h3 class="card-title">Slimetastic</h3>
-                    <div class="tags"><span class="tag">Unity</span><span class="tag">Physics</span><span class="tag">Released</span></div>
-                </div>
-            </div>
-
-            <div class="card span-4 row-2" onclick="openModal('puzzlekeeper')">
-                <div class="card-media">
-                    <video loop muted playsinline poster="assets/pictures/puzzlekeeper1.jpg">
-                        <source src="assets/videos/puzzlekeeper-video.mp4" type="video/mp4">
-                    </video>
-                </div>
-                <div class="card-content">
-                    <h3 class="card-title">Puzzle Keeper</h3>
-                    <div class="tags"><span class="tag">Godot</span><span class="tag">AI</span><span class="tag">WIP</span></div>
-                </div>
-            </div>
-
-            <div class="card span-6" onclick="openModal('castlecart')">
-                <div class="card-media">
-                    <video loop muted playsinline poster="assets/pictures/CASTLECART1.png">
-                        <source src="assets/videos/CASTLECARDVID.webm" type="video/webm">
-                    </video>
-                </div>
-                <div class="card-content">
-                    <h3 class="card-title">Castle Cart</h3>
-                    <div class="tags"><span class="tag">Unity</span><span class="tag">Multiplayer</span></div>
-                </div>
-            </div>
-
-            <div class="card span-6" onclick="openModal('mushroom')">
-                <div class="card-media">
-                    <img src="assets/pictures/MUSHROOM1.png" alt="Mushroom">
-                </div>
-                <div class="card-content">
-                    <h3 class="card-title">Mushroom Survivors</h3>
-                    <div class="tags"><span class="tag">Unity</span><span class="tag">Swarm AI</span><span class="tag">NDA</span></div>
-                </div>
-            </div>
-
-            <div class="card span-12" onclick="openModal('uedemo')">
-                <div class="card-media" style="max-height: 400px;">
-                    <video loop muted playsinline poster="assets/pictures/UEDEMO1.png">
-                        <source src="assets/videos/UEVID.webm" type="video/webm">
-                    </video>
-                </div>
-                <div class="card-content">
-                    <h3 class="card-title">UE5 2.5D Tech Demo</h3>
-                    <div class="tags"><span class="tag">C++</span><span class="tag">Blueprints</span><span class="tag">Lumen</span></div>
-                </div>
+    <nav class="topbar">
+        <div class="container topbar-inner">
+            <a href="#top" class="brand">Kacper Jaworowski</a>
+            <div class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#about">Skills &amp; Background</a>
+                <a href="#contact">Contact</a>
             </div>
         </div>
-    </section>
+    </nav>
 
-    <footer id="contact">
-        <h2 class="footer-cta">Let's build something impossible.</h2>
-        <div class="email-copy" onclick="copyEmail()" title="Click to Copy">htujer@gmail.com</div>
-        <div class="footer-socials">
-            <a href="https://github.com/Kelduin" target="_blank" class="footer-link">GitHub</a>
-            <a href="https://www.linkedin.com/in/kacperjaworowski" target="_blank" class="footer-link">LinkedIn</a>
-            <a href="assets/files/My.pdf" class="footer-link" download></a>
-        </div>
-        <p style="margin-top: 60px; color: #444; font-size: 0.8rem;">&copy; 2024 Kacper Jaworowski.</p>
-    </footer>
+    <main class="container" id="top">
+        <header class="intro">
+            <div class="intro-meta">Poznań, Poland (Remote) · Native Polish / Fluent English</div>
+            <h1>Game Designer &amp; QA Tester</h1>
+            <p>
+                Game Development graduate from Collegium Da Vinci and weekend Computer Science Master's student
+                (available full time Monday to Friday). Previously completed a 700 hour Unity internship at Rubens Games
+                focused on combat systems, unit state machines, balancing, and QA playtesting.
+            </p>
+            <div class="actions">
+                <a href="assets/files/Kacper_Jaworowski_QA_Resume.pdf" class="btn btn-primary" target="_blank">QA &amp; LQA Resume (PDF)</a>
+                <a href="assets/files/Kacper_Jaworowski_Game_Designer_Resume.pdf" class="btn" target="_blank">Game Designer Resume (PDF)</a>
+                <a href="https://www.linkedin.com/in/kacperjaworowski" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+                <button type="button" class="btn" id="copyEmailBtn" onclick="copyEmail(this)">Copy Email</button>
+            </div>
+        </header>
 
-    <div class="modal-overlay" id="projectModal" onclick="closeModal(event)">
-        <div class="modal-container" onclick="event.stopPropagation()">
-            <button class="close-modal" onclick="closeModal()">×</button>
-            
-            <div class="modal-info">
-                <div class="modal-role" id="m-role">Role</div>
-                <h3 class="modal-title" id="m-title">Title</h3>
-                <div class="tags" id="m-tags" style="margin-bottom: 20px;"></div>
-                <p class="modal-desc" id="m-desc">Description goes here...</p>
-                <div class="modal-btns" id="m-btns">
+        <section id="projects">
+            <h2 class="section-heading">Selected Projects</h2>
+            <div class="project-list">
+
+                <!-- Mushroom Survivors -->
+                <article class="project-card">
+                    <div class="project-media-wrap" onclick="openGallery('mushroom')" title="Open screenshots">
+                        <img src="assets/pictures/MUSHROOM1.png" alt="Mushroom Survivors shop and upgrade prototype screen">
+                        <span class="media-badge">2 images</span>
                     </div>
-            </div>
+                    <div class="project-body">
+                        <div class="project-header">
+                            <h3 class="project-title">Mushroom Survivors</h3>
+                            <span class="project-meta">Rubens Games · 700h Internship</span>
+                        </div>
+                        <p class="project-summary">
+                            Top-down roguelite survival prototype developed during my studio internship at Rubens Games in an Agile Jira and Git workflow.
+                        </p>
+                        <ul class="project-bullets">
+                            <li>Built the enemy wave director, global health system, and enemy-to-ally minion merging progression loop.</li>
+                            <li>Configured allied unit state machines covering offensive combat targeting and defensive perimeter pathfinding around the player.</li>
+                            <li>Tuned multi-phase boss fights and ran iterative playtesting and collision debugging across builds.</li>
+                        </ul>
+                        <div class="project-footer">
+                            <div class="tags">
+                                <span class="tag">Unity</span>
+                                <span class="tag">C#</span>
+                                <span class="tag">Jira</span>
+                                <span class="tag">Git</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="text-link" onclick="openGallery('mushroom')">View gallery</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
 
-            <div class="modal-media">
-                <div class="media-display" id="m-display">
+                <!-- Puzzle Keeper -->
+                <article class="project-card">
+                    <div class="project-media-wrap" onclick="openGallery('puzzlekeeper')" title="Open gameplay video and screenshots">
+                        <video muted loop playsinline preload="metadata" poster="assets/pictures/puzzlekeeper1.jpg">
+                            <source src="assets/videos/puzzlekeeper-video.mp4" type="video/mp4">
+                        </video>
+                        <span class="media-badge">Video + 2 images</span>
                     </div>
-                <div class="modal-thumbnails" id="m-thumbs">
+                    <div class="project-body">
+                        <div class="project-header">
+                            <h3 class="project-title">Puzzle Keeper</h3>
+                            <span class="project-meta">B.A. Diploma Project · Graded 4.5 / 5.0</span>
+                        </div>
+                        <p class="project-summary">
+                            Top-down dungeon puzzle game built in Godot over two semesters for my Game Development bachelor's thesis.
+                        </p>
+                        <ul class="project-bullets">
+                            <li>Owned system integration and puzzle logic using modular base-class inheritance and trigger nodes.</li>
+                            <li>Designed enemy movement behaviors, environmental interaction rules, and room difficulty pacing from blockout to final defense.</li>
+                            <li>Ran structured manual testing across puzzle states to eliminate softlocks and broken trigger edge cases.</li>
+                        </ul>
+                        <div class="project-footer">
+                            <div class="tags">
+                                <span class="tag">Godot</span>
+                                <span class="tag">GDScript</span>
+                                <span class="tag">Systems Design</span>
+                                <span class="tag">QA Testing</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="text-link" onclick="openGallery('puzzlekeeper')">Watch video &amp; images</button>
+                            </div>
+                        </div>
                     </div>
+                </article>
+
+                <!-- Castle Cart -->
+                <article class="project-card">
+                    <div class="project-media-wrap" onclick="openGallery('castlecart')" title="Open gameplay video and screenshots">
+                        <video muted loop playsinline preload="metadata" poster="assets/pictures/CASTLECART1.png">
+                            <source src="assets/videos/CASTLECARDVID.webm" type="video/webm">
+                        </video>
+                        <span class="media-badge">Video + 2 images</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-header">
+                            <h3 class="project-title">Castle Cart</h3>
+                            <span class="project-meta">Team Project · Gameplay Design &amp; Testing</span>
+                        </div>
+                        <p class="project-summary">
+                            LAN multiplayer kart racer blending arcade drifting with class-based spells and track power-ups.
+                        </p>
+                        <ul class="project-bullets">
+                            <li>Designed character class kits, spell interactions, and rubber-banding power-up balance.</li>
+                            <li>Tuned kart handling and drift feel alongside multiplayer playtest sessions to catch desync and collision issues.</li>
+                        </ul>
+                        <div class="project-footer">
+                            <div class="tags">
+                                <span class="tag">Unity</span>
+                                <span class="tag">LAN Multiplayer</span>
+                                <span class="tag">Balancing</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="text-link" onclick="openGallery('castlecart')">Watch video</button>
+                                <a href="https://gambik.itch.io/the-castle-cart" class="text-link" target="_blank" rel="noopener">Itch.io</a>
+                                <a href="https://gitlab.com/aaa5460844/gierka" class="text-link" target="_blank" rel="noopener">GitLab</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Slimetastic -->
+                <article class="project-card">
+                    <div class="project-media-wrap" onclick="openGallery('slimetastic')" title="Open gameplay video and screenshots">
+                        <video muted loop playsinline preload="metadata" poster="assets/pictures/SLIMETASTIC1.jpg">
+                            <source src="assets/videos/SLIMETASTICVIDEO.mp4" type="video/mp4">
+                        </video>
+                        <span class="media-badge">Video + 3 images</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-header">
+                            <h3 class="project-title">Slimetastic</h3>
+                            <span class="project-meta">Solo Project · Released Demo</span>
+                        </div>
+                        <p class="project-summary">
+                            2D physics-based slime merging game inspired by Suika, built end to end in Unity for mobile and browser play.
+                        </p>
+                        <ul class="project-bullets">
+                            <li>Implemented merging logic, collider scaling, score progression, and game-over boundary checks.</li>
+                            <li>Debugged physics edge cases such as rapid double-merges and high-object-count instability.</li>
+                        </ul>
+                        <div class="project-footer">
+                            <div class="tags">
+                                <span class="tag">Unity</span>
+                                <span class="tag">2D Physics</span>
+                                <span class="tag">C#</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="text-link" onclick="openGallery('slimetastic')">Watch video</button>
+                                <a href="https://kelduin.github.io/game.kacperjaworowski.github.io" class="text-link" target="_blank" rel="noopener">Play Demo</a>
+                                <a href="https://github.com/Kelduin/Slimetastic" class="text-link" target="_blank" rel="noopener">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- UE5 2.5D Prototype -->
+                <article class="project-card">
+                    <div class="project-media-wrap" onclick="openGallery('uedemo')" title="Open gameplay video and screenshots">
+                        <video muted loop playsinline preload="metadata" poster="assets/pictures/UEDEMO1.png">
+                            <source src="assets/videos/UEVID.webm" type="video/webm">
+                        </video>
+                        <span class="media-badge">Video + 2 images</span>
+                    </div>
+                    <div class="project-body">
+                        <div class="project-header">
+                            <h3 class="project-title">UE5 2.5D Prototype</h3>
+                            <span class="project-meta">Solo Prototype · Unreal Engine 5</span>
+                        </div>
+                        <p class="project-summary">
+                            Small Unreal Engine 5 prototype placing 2D pixel sprites inside a 3D Lumen-lit environment.
+                        </p>
+                        <ul class="project-bullets">
+                            <li>Built basic 2.5D movement, camera perspective switching, and interactive triggers using Blueprints and engine setup.</li>
+                            <li>Tested sprite lighting, shadow casting, and collision alignment between 2D characters and 3D level blockouts.</li>
+                        </ul>
+                        <div class="project-footer">
+                            <div class="tags">
+                                <span class="tag">Unreal Engine 5</span>
+                                <span class="tag">Blueprints</span>
+                                <span class="tag">Level Blockout</span>
+                            </div>
+                            <div class="project-links">
+                                <button type="button" class="text-link" onclick="openGallery('uedemo')">Watch video</button>
+                                <a href="https://github.com/Kelduin/UE-DEMO" class="text-link" target="_blank" rel="noopener">GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
             </div>
+        </section>
+
+        <section id="about">
+            <h2 class="section-heading">Skills &amp; Background</h2>
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>QA &amp; Testing</h3>
+                    <ul>
+                        <li>Functional &amp; regression testing</li>
+                        <li>Clear reproduction steps &amp; OBS clips</li>
+                        <li>State, trigger &amp; collision debugging</li>
+                        <li>Polish / English LQA (native PL, C1 EN)</li>
+                        <li>PC hardware, GPU &amp; driver diagnostics</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h3>Design &amp; Engines</h3>
+                    <ul>
+                        <li>Unity (2D/3D, Prefabs, Tilemaps, C#)</li>
+                        <li>Godot Engine (GDScript, Node Trees)</li>
+                        <li>Unreal Engine 5 (Blueprints, Blockout)</li>
+                        <li>Combat pacing, economy &amp; systems design</li>
+                        <li>Jira, Confluence, Trello, Git, Perforce</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h3>Education</h3>
+                    <ul>
+                        <li><strong>M.Sc. Computer Science</strong><br>Collegium Da Vinci (2026–2028, weekend track)</li>
+                        <li style="margin-top: 8px;"><strong>B.A. Game Development</strong><br>Collegium Da Vinci (2022–2025)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact">
+            <div class="footer-inner">
+                <div class="footer-contact">
+                    <h2>Contact</h2>
+                    <p>
+                        <a href="mailto:KacperJaworowski.Dev@gmail.com" class="text-link">KacperJaworowski.Dev@gmail.com</a>
+                        &nbsp;·&nbsp; Poznań, Poland (Available Mon–Fri for remote roles)
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/kacperjaworowski" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/Kelduin" target="_blank" rel="noopener">GitHub</a>
+                    <button type="button" class="text-link" onclick="copyEmail(this)">Copy Email</button>
+                </div>
+            </div>
+            <p class="copyright">&copy; 2026 Kacper Jaworowski</p>
+        </footer>
+    </main>
+
+    <!-- Gallery Modal -->
+    <div class="modal-overlay" id="galleryModal" onclick="closeGallery(event)" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-top">
+                <span class="modal-title" id="modalTitle">Project Media</span>
+                <button type="button" class="modal-close" onclick="closeGallery()" aria-label="Close gallery">&times;</button>
+            </div>
+            <div class="modal-stage" id="modalStage"></div>
+            <div class="modal-thumbs" id="modalThumbs"></div>
         </div>
     </div>
 
     <script>
-        // --- DATA OBJECT (Easy to Edit) ---
-        const projects = {
-            slimetastic: {
-                title: "Slimetastic",
-                role: "Solo Developer",
-                tags: ["Unity", "Physics", "C#"],
-                desc: "Developed a 2D mobile physics merger game inspired by Suika. I handled the entire pipeline from coding complex collision logic to UI implementation. The challenge was optimizing the physics engine for mobile devices while maintaining 60 FPS with many objects on screen.",
-                media: [
-                    { type: 'video', src: 'assets/videos/SLIMETASTICVIDEO.mp4' },
-                    { type: 'img', src: 'assets/pictures/SLIMETASTIC1.jpg' },
-                    { type: 'img', src: 'assets/pictures/SLIMETASTIC2.jpg' },
-                    { type: 'img', src: 'assets/pictures/SLIMETASTIC3.jpg' }
-                ],
-                links: [
-                    { text: "Play Demo", url: "https://kelduin.github.io/game.kacperjaworowski.github.io", primary: true },
-                    { text: "View GitHub", url: "https://github.com/Kelduin/Slimetastic", primary: false }
+        const galleries = {
+            mushroom: {
+                title: "Mushroom Survivors — Media",
+                items: [
+                    { type: "img", src: "assets/pictures/MUSHROOM1.png", thumb: "assets/pictures/MUSHROOM1.png", alt: "Mushroom Survivors upgrade shop UI" },
+                    { type: "img", src: "assets/pictures/MUSHROOM2.png", thumb: "assets/pictures/MUSHROOM2.png", alt: "Mushroom Survivors gameplay screenshot" }
                 ]
             },
             puzzlekeeper: {
-                title: "Puzzle Keeper",
-                role: "Lead Developer",
-                tags: ["Godot", "GDScript", "AI"],
-                desc: "A top-down dungeon escaper built in Godot. I engineered the Unit Control Systems and a custom A* pathfinding solution for enemy AI. The game features a complex state machine for puzzle logic.",
-                media: [
-                    { type: 'video', src: 'assets/videos/puzzlekeeper-video.mp4' },
-                    { type: 'img', src: 'assets/pictures/puzzlekeeper1.jpg' },
-                    { type: 'img', src: 'assets/pictures/puzzlekeeper2.jpg' }
-                ],
-                links: [] // No links for WIP
-            },
-            castlecart: {
-                title: "Castle Cart",
-                role: "Gameplay Programmer",
-                tags: ["Unity", "Multiplayer", "Racing"],
-                desc: "A couch LAN racing game combining kart physics with RPG spells. I was responsible for network synchronization, the power-up system, and tuning the vehicle physics for a satisfying drift mechanic.",
-                media: [
-                    { type: 'video', src: 'assets/videos/CASTLECARDVID.webm' },
-                    { type: 'img', src: 'assets/pictures/CASTLECART1.png' },
-                    { type: 'img', src: 'assets/pictures/CASTLECART2.png' }
-                ],
-                links: [
-                    { text: "Itch.io", url: "https://gambik.itch.io/the-castle-cart", primary: true },
-                    { text: "GitLab", url: "https://gitlab.com/aaa5460844/gierka", primary: false }
+                title: "Puzzle Keeper — Media",
+                items: [
+                    { type: "video", src: "assets/videos/puzzlekeeper-video.mp4", thumb: "assets/pictures/puzzlekeeper1.jpg", alt: "Puzzle Keeper gameplay video" },
+                    { type: "img", src: "assets/pictures/puzzlekeeper1.jpg", thumb: "assets/pictures/puzzlekeeper1.jpg", alt: "Puzzle Keeper screenshot 1" },
+                    { type: "img", src: "assets/pictures/puzzlekeeper2.jpg", thumb: "assets/pictures/puzzlekeeper2.jpg", alt: "Puzzle Keeper screenshot 2" }
                 ]
             },
-            mushroom: {
-                title: "Mushroom Survivors",
-                role: "AI Programmer",
-                tags: ["Unity", "Swarm AI", "Optimization"],
-                desc: "A roguelite survivors game where I developed the 'Enemy-to-Ally' conversion system. This required highly optimized swarm AI capable of handling hundreds of active agents without performance drops.",
-                media: [
-                    { type: 'img', src: 'assets/pictures/MUSHROOM1.png' },
-                    { type: 'img', src: 'assets/pictures/MUSHROOM2.png' }
-                ],
-                links: []
+            castlecart: {
+                title: "Castle Cart — Media",
+                items: [
+                    { type: "video", src: "assets/videos/CASTLECARDVID.webm", thumb: "assets/pictures/CASTLECART1.png", alt: "Castle Cart gameplay video" },
+                    { type: "img", src: "assets/pictures/CASTLECART1.png", thumb: "assets/pictures/CASTLECART1.png", alt: "Castle Cart screenshot 1" },
+                    { type: "img", src: "assets/pictures/CASTLECART2.png", thumb: "assets/pictures/CASTLECART2.png", alt: "Castle Cart screenshot 2" }
+                ]
+            },
+            slimetastic: {
+                title: "Slimetastic — Media",
+                items: [
+                    { type: "video", src: "assets/videos/SLIMETASTICVIDEO.mp4", thumb: "assets/pictures/SLIMETASTIC1.jpg", alt: "Slimetastic gameplay video" },
+                    { type: "img", src: "assets/pictures/SLIMETASTIC1.jpg", thumb: "assets/pictures/SLIMETASTIC1.jpg", alt: "Slimetastic screenshot 1" },
+                    { type: "img", src: "assets/pictures/SLIMETASTIC2.jpg", thumb: "assets/pictures/SLIMETASTIC2.jpg", alt: "Slimetastic screenshot 2" },
+                    { type: "img", src: "assets/pictures/SLIMETASTIC3.jpg", thumb: "assets/pictures/SLIMETASTIC3.jpg", alt: "Slimetastic screenshot 3" }
+                ]
             },
             uedemo: {
-                title: "UE5 2.5D Demo",
-                role: "Solo Tech Artist",
-                tags: ["Unreal Engine 5", "C++", "Blueprints"],
-                desc: "A technical experiment blending 2D pixel art sprites into a 3D Lumen-lit environment. I used C++ to handle the character controller and Blueprints for the dimension-switching logic.",
-                media: [
-                    { type: 'video', src: 'assets/videos/UEVID.webm' },
-                    { type: 'img', src: 'assets/pictures/UEDEMO1.png' },
-                    { type: 'img', src: 'assets/pictures/UEDEMO2.png' }
-                ],
-                links: [
-                    { text: "View Code", url: "https://github.com/Kelduin/UE-DEMO", primary: true }
+                title: "UE5 2.5D Prototype — Media",
+                items: [
+                    { type: "video", src: "assets/videos/UEVID.webm", thumb: "assets/pictures/UEDEMO1.png", alt: "UE5 2.5D Prototype video" },
+                    { type: "img", src: "assets/pictures/UEDEMO1.png", thumb: "assets/pictures/UEDEMO1.png", alt: "UE5 2.5D Prototype screenshot 1" },
+                    { type: "img", src: "assets/pictures/UEDEMO2.png", thumb: "assets/pictures/UEDEMO2.png", alt: "UE5 2.5D Prototype screenshot 2" }
                 ]
             }
         };
 
-        // --- MODAL LOGIC ---
-        const modal = document.getElementById('projectModal');
-        let activeMediaIndex = 0;
-        let currentProjectData = null;
+        let activeGallery = null;
+        let activeIndex = 0;
 
-        function openModal(projectId) {
-            const data = projects[projectId];
-            if(!data) return;
-            currentProjectData = data;
-            activeMediaIndex = 0;
+        const modalEl = document.getElementById("galleryModal");
+        const titleEl = document.getElementById("modalTitle");
+        const stageEl = document.getElementById("modalStage");
+        const thumbsEl = document.getElementById("modalThumbs");
 
-            // Populate Info
-            document.getElementById('m-role').innerText = data.role;
-            document.getElementById('m-title').innerText = data.title;
-            document.getElementById('m-desc').innerText = data.desc;
-            
-            // Populate Tags
-            const tagsContainer = document.getElementById('m-tags');
-            tagsContainer.innerHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join('');
-
-            // Populate Buttons
-            const btnsContainer = document.getElementById('m-btns');
-            btnsContainer.innerHTML = "";
-            if(data.links.length > 0) {
-                data.links.forEach(link => {
-                    btnsContainer.innerHTML += `<a href="${link.url}" target="_blank" class="modal-btn ${link.primary ? 'btn-primary' : 'btn-secondary'}">${link.text}</a>`;
-                });
-            } else {
-                btnsContainer.innerHTML = `<span style="color:#666; font-size:0.9rem;">No public links available (WIP/NDA)</span>`;
-            }
-
-            // Setup Media & Thumbnails
-            updateGallery();
-
-            // Show Modal
-            modal.classList.add('active');
-            document.body.classList.add('modal-open');
+        function openGallery(key) {
+            const gallery = galleries[key];
+            if (!gallery) return;
+            activeGallery = gallery;
+            activeIndex = 0;
+            titleEl.textContent = gallery.title;
+            renderStage();
+            modalEl.classList.add("active");
+            document.body.classList.add("modal-open");
         }
 
-        function closeModal(e) {
-            if(e && e.target !== modal && e.target !== document.querySelector('.close-modal')) return;
-            modal.classList.remove('active');
-            document.body.classList.remove('modal-open');
-            
-            // Stop video playing in background
-            const display = document.getElementById('m-display');
-            display.innerHTML = ''; 
-        }
-
-        function updateGallery() {
-            const display = document.getElementById('m-display');
-            const thumbs = document.getElementById('m-thumbs');
-            const media = currentProjectData.media[activeMediaIndex];
-
-            // Main Display
-            let mainContent = '';
-            if(media.type === 'video') {
-                mainContent = `<video src="${media.src}" controls autoplay loop class="active-media"></video>`;
-            } else {
-                mainContent = `<img src="${media.src}" class="active-media">`;
-            }
-            display.innerHTML = mainContent;
-
-            // Thumbnails
-            thumbs.innerHTML = currentProjectData.media.map((m, i) => {
-                const isVideo = m.type === 'video';
-                // For video thumbs, we ideally need a poster, but we'll use the src for now or a placeholder
-                // To keep it simple, we assume the user has a poster or we just show a generic play icon look if needed
-                // For this code, we just map it.
-                return `<img src="${isVideo ? 'assets/pictures/SLIMETASTIC1.jpg' : m.src}" class="thumb ${i === activeMediaIndex ? 'active' : ''}" onclick="setMedia(${i})">`; 
-            }).join('');
+        function closeGallery(event) {
+            if (event && event.target !== modalEl) return;
+            modalEl.classList.remove("active");
+            document.body.classList.remove("modal-open");
+            stageEl.innerHTML = "";
         }
 
         function setMedia(index) {
-            activeMediaIndex = index;
-            updateGallery();
+            activeIndex = index;
+            renderStage();
         }
 
-        // --- STANDARD JS (Tilt, Lazy Load, etc) ---
-        // Tilt
-        document.querySelectorAll('.card').forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-                const rotX = ((e.clientY - rect.top) - rect.height/2) / 20;
-                const rotY = ((e.clientX - rect.left) - rect.width/2) / -20;
-                card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        function renderStage() {
+            const item = activeGallery.items[activeIndex];
+            if (item.type === "video") {
+                stageEl.innerHTML = `<video src="${item.src}" poster="${item.thumb}" controls autoplay loop playsinline></video>`;
+            } else {
+                stageEl.innerHTML = `<img src="${item.src}" alt="${item.alt}">`;
+            }
+
+            thumbsEl.innerHTML = activeGallery.items.map((entry, idx) => `
+                <button type="button" class="thumb-btn ${idx === activeIndex ? "active" : ""}" onclick="setMedia(${idx})" aria-label="View media ${idx + 1}">
+                    <img src="${entry.thumb}" alt="${entry.alt}">
+                    ${entry.type === "video" ? '<span class="thumb-label">VIDEO</span>' : ""}
+                </button>
+            `).join("");
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (!modalEl.classList.contains("active")) return;
+            if (event.key === "Escape") {
+                closeGallery();
+            } else if (event.key === "ArrowRight") {
+                activeIndex = (activeIndex + 1) % activeGallery.items.length;
+                renderStage();
+            } else if (event.key === "ArrowLeft") {
+                activeIndex = (activeIndex - 1 + activeGallery.items.length) % activeGallery.items.length;
+                renderStage();
+            }
+        });
+
+        // Subtle hover preview for card videos
+        document.querySelectorAll(".project-media-wrap video").forEach((video) => {
+            const wrap = video.closest(".project-media-wrap");
+            wrap.addEventListener("mouseenter", () => {
+                video.play().catch(() => {});
             });
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1000px) rotateX(0) rotateY(0)`;
+            wrap.addEventListener("mouseleave", () => {
+                video.pause();
             });
         });
 
-        // Lazy Video
-        const videos = document.querySelectorAll('.card video');
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                entry.isIntersecting ? entry.target.play() : entry.target.pause();
+        function copyEmail(buttonEl) {
+            const email = "KacperJaworowski.Dev@gmail.com";
+            navigator.clipboard.writeText(email).then(() => {
+                const original = buttonEl.textContent;
+                buttonEl.textContent = "Email Copied";
+                setTimeout(() => {
+                    buttonEl.textContent = original;
+                }, 2000);
+            }).catch(() => {
+                window.location.href = "mailto:" + email;
             });
-        }, { threshold: 0.5 });
-        videos.forEach(v => observer.observe(v));
-
-        // Copy Email
-        function copyEmail() {
-            navigator.clipboard.writeText('htujer@gmail.com');
-            document.getElementById('toast').classList.add('show');
-            setTimeout(() => document.getElementById('toast').classList.remove('show'), 2500);
         }
-
-        // Nav Active
-        window.addEventListener('scroll', () => {
-            const scroll = window.scrollY;
-            document.querySelectorAll('.dock-btn').forEach(btn => {
-                const id = btn.getAttribute('href').substring(1);
-                const section = document.getElementById(id);
-                if(section && scroll >= section.offsetTop - 300) {
-                    document.querySelector('.dock-btn.active').classList.remove('active');
-                    btn.classList.add('active');
-                }
-            });
-        });
     </script>
 </body>
 </html>
